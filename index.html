@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bäckerei-Konditorei Christen | Matten bei Interlaken</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6EC;
+    --warm-white: #FFFBF5;
+    --brown-dark: #3E2412;
+    --brown-mid: #7B4F2E;
+    --brown-light: #C4945A;
+    --gold: #D4A853;
+    --gold-light: #F0D4A0;
+    --green: #4A6741;
+    --text: #2C1810;
+    --text-light: #7A6055;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(253, 246, 236, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212,168,83,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--brown-dark);
+    letter-spacing: 0.5px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--brown-mid);
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 700; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #3E2412 0%, #7B4F2E 40%, #C4945A 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&q=80') center/cover;
+    opacity: 0.25;
+  }
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.4; pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 650px; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold); color: var(--brown-dark);
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    font-weight: 700; padding: 6px 16px; margin-bottom: 28px;
+    font-family: 'Lato', sans-serif;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1.05; color: var(--cream);
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p {
+    font-size: 18px; color: rgba(253,246,236,0.8);
+    line-height: 1.7; margin-bottom: 40px;
+    font-weight: 300; max-width: 480px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: var(--brown-dark);
+    padding: 16px 36px; text-decoration: none;
+    font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .hero-cta:hover { background: var(--cream); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(253,246,236,0.5);
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(253,246,236,0.5), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* STRIP */
+  .strip {
+    background: var(--brown-dark); color: var(--gold);
+    padding: 16px 0; overflow: hidden;
+  }
+  .strip-inner {
+    display: flex; gap: 60px;
+    animation: stripScroll 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes stripScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .strip-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-style: italic;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .strip-item::after { content: '✦'; font-style: normal; font-size: 10px; }
+
+  /* SECTION BASICS */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    color: var(--brown-dark); line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-sub {
+    font-size: 17px; color: var(--text-light);
+    line-height: 1.7; max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-image {
+    position: relative; height: 500px;
+  }
+  .about-image img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .about-image::after {
+    content: '';
+    position: absolute; bottom: -20px; right: -20px;
+    width: 80%; height: 80%;
+    border: 3px solid var(--gold);
+    z-index: -1;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-top: 48px;
+  }
+  .stat {
+    padding: 24px;
+    border-left: 3px solid var(--gold);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px; color: var(--brown-dark); font-weight: 700;
+    line-height: 1;
+  }
+  .stat-label { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+
+  /* PRODUCTS */
+  .products { background: var(--warm-white); }
+  .products-header { text-align: center; margin-bottom: 64px; }
+  .products-header .section-sub { margin: 0 auto; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .product-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+  }
+  .product-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .product-card:hover img { transform: scale(1.08); }
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(62,36,18,0.9) 0%, transparent 50%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 32px;
+    opacity: 0.9;
+    transition: opacity 0.3s;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-tag {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px; font-weight: 700;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--cream); font-weight: 600;
+  }
+  .product-desc {
+    font-size: 14px; color: rgba(253,246,236,0.7);
+    margin-top: 8px; line-height: 1.5;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .product-card:hover .product-desc { max-height: 60px; }
+  .product-card.large { grid-row: span 2; aspect-ratio: auto; }
+
+  /* HOURS */
+  .hours {
+    background: var(--brown-dark);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    padding: 0;
+  }
+  .hours-image {
+    position: relative; min-height: 500px;
+  }
+  .hours-image img {
+    width: 100%; height: 100%; object-fit: cover; opacity: 0.6;
+  }
+  .hours-image::before {
+    content: 'Täglich frisch gebacken';
+    position: absolute; bottom: 40px; left: 40px; right: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; color: var(--cream);
+    font-style: italic; z-index: 1; line-height: 1.3;
+  }
+  .hours-content {
+    padding: 80px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hours-content .section-title { color: var(--cream); }
+  .hours-table { margin-top: 40px; }
+  .hours-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { color: var(--gold-light); font-size: 14px; letter-spacing: 1px; }
+  .hours-time { color: var(--cream); font-weight: 700; font-size: 15px; }
+  .hours-closed { color: rgba(255,255,255,0.3); font-size: 14px; font-style: italic; }
+  .hours-note {
+    margin-top: 32px; padding: 20px;
+    border-left: 3px solid var(--gold);
+    color: rgba(253,246,236,0.6);
+    font-size: 14px; line-height: 1.6;
+  }
+
+  /* SPECIALTIES */
+  .specialties { background: var(--cream); }
+  .specialties-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+    margin-top: 64px;
+  }
+  .specialty-item { text-align: center; }
+  .specialty-icon {
+    width: 80px; height: 80px;
+    background: var(--warm-white);
+    border: 2px solid var(--gold-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; margin: 0 auto 20px;
+    transition: all 0.3s;
+  }
+  .specialty-item:hover .specialty-icon {
+    background: var(--gold); transform: scale(1.1);
+  }
+  .specialty-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--brown-dark); margin-bottom: 8px;
+  }
+  .specialty-desc { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+  /* CONTACT */
+  .contact {
+    background: var(--warm-white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-light); font-weight: 700;
+  }
+  .form-group input, .form-group textarea {
+    padding: 14px 18px;
+    border: 1px solid rgba(196,148,90,0.3);
+    background: var(--cream);
+    font-family: 'Lato', sans-serif;
+    font-size: 15px; color: var(--text);
+    outline: none; transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { min-height: 140px; resize: vertical; }
+  .submit-btn {
+    background: var(--brown-dark); color: var(--cream);
+    padding: 16px 40px; border: none; cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; transition: all 0.3s;
+    align-self: flex-start;
+  }
+  .submit-btn:hover { background: var(--gold); color: var(--brown-dark); }
+  .contact-info { padding-top: 20px; }
+  .info-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px 0; border-bottom: 1px solid rgba(196,148,90,0.15);
+  }
+  .info-icon {
+    width: 44px; height: 44px; background: var(--cream);
+    border: 1px solid var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .info-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px; font-weight: 700;
+  }
+  .info-value { font-size: 16px; color: var(--brown-dark); font-weight: 400; line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown-dark);
+    padding: 60px; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; color: var(--cream); margin-bottom: 12px;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline {
+    color: rgba(253,246,236,0.4);
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .footer-links {
+    display: flex; justify-content: center; gap: 40px;
+    list-style: none; margin-bottom: 40px;
+  }
+  .footer-links a {
+    color: rgba(253,246,236,0.5); text-decoration: none;
+    font-size: 13px; letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    color: rgba(253,246,236,0.2); font-size: 12px;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    animation: fadeIn 0.8s ease forwards;
+  }
+  @keyframes fadeIn { to { opacity:1; transform:translateY(0); } }
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.3s; }
+  .fade-in:nth-child(3) { animation-delay: 0.5s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .about, .contact, .hours { grid-template-columns: 1fr; }
+    .about-image { height: 300px; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .product-card.large { grid-row: span 1; aspect-ratio: 3/4; }
+    .specialties-grid { grid-template-columns: 1fr 1fr; }
+    .hours-image { min-height: 250px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Christen <span>Bäckerei</span></div>
+  <ul class="nav-links">
+    <li><a href="#ueber">Über uns</a></li>
+    <li><a href="#sortiment">Sortiment</a></li>
+    <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-tag fade-in">Handwerk seit Generationen</div>
+    <h1 class="fade-in">Aus <em>Liebe</em> zum<br>guten Brot.</h1>
+    <p class="fade-in">Frisch gebackene Brote, verführerische Patisserie und herzhafte Snacks — täglich mit Leidenschaft für Sie hergestellt. Mitten in Matten bei Interlaken.</p>
+    <a href="#sortiment" class="hero-cta fade-in">Unser Sortiment →</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">Buttergipfeli</span>
+    <span class="strip-item">Sauerteigbrot</span>
+    <span class="strip-item">Pralinées</span>
+    <span class="strip-item">Marzipanfiguren</span>
+    <span class="strip-item">Geburtstagstorten</span>
+    <span class="strip-item">Nusstorte</span>
+    <span class="strip-item">Sandwiches</span>
+    <span class="strip-item">Brioches</span>
+    <span class="strip-item">Buttergipfeli</span>
+    <span class="strip-item">Sauerteigbrot</span>
+    <span class="strip-item">Pralinées</span>
+    <span class="strip-item">Marzipanfiguren</span>
+    <span class="strip-item">Geburtstagstorten</span>
+    <span class="strip-item">Nusstorte</span>
+    <span class="strip-item">Sandwiches</span>
+    <span class="strip-item">Brioches</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="ueber">
+  <div class="about-image">
+    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80" alt="Bäckerei Christen">
+  </div>
+  <div>
+    <span class="section-label">Unsere Geschichte</span>
+    <h2 class="section-title">Handwerk mit<br><em>Herz & Seele</em></h2>
+    <p class="section-sub">Im September 2022 haben Philipp Christen und sein Team die Bäckerei-Konditorei Christen in Matten bei Interlaken mit frischer Leidenschaft wiedereröffnet. Jedes Produkt entsteht nach traditionellen Rezepten — von Hand, mit hochwertigen Zutaten und echter Sorgfalt.</p>
+    <p class="section-sub" style="margin-top:16px">Besuchen Sie uns und entdecken Sie den Unterschied, den echtes Handwerk macht.</p>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-num">2022</div>
+        <div class="stat-label">Wiedereröffnung</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Handwerk</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">täglich</div>
+        <div class="stat-label">Frisch gebacken</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">★ 4.9</div>
+        <div class="stat-label">Google-Bewertung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="sortiment">
+  <div class="products-header">
+    <span class="section-label">Was wir backen</span>
+    <h2 class="section-title">Unser <em>Sortiment</em></h2>
+    <p class="section-sub">Von klassischen Broten bis zur feinen Patisserie — alles frisch aus unserer Backstube.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card large">
+      <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc7c?w=800&q=80" alt="Brot">
+      <div class="product-overlay">
+        <div class="product-tag">Bäckerei</div>
+        <div class="product-name">Hausgemachte Brote</div>
+        <div class="product-desc">Sauerteig, Roggen, Weizen — täglich frisch gebacken nach traditionellen Rezepten.</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=600&q=80" alt="Gipfeli">
+      <div class="product-overlay">
+        <div class="product-tag">Frühstück</div>
+        <div class="product-name">Buttergipfeli</div>
+        <div class="product-desc">Knusprig, butterig, unwiderstehlich.</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80" alt="Kuchen">
+      <div class="product-overlay">
+        <div class="product-tag">Patisserie</div>
+        <div class="product-name">Torten & Kuchen</div>
+        <div class="product-desc">Für jeden Anlass — von der Geburtstagstorte bis zur feinen Nusstorte.</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80" alt="Pralinées">
+      <div class="product-overlay">
+        <div class="product-tag">Confiserie</div>
+        <div class="product-name">Pralinées & Konfekt</div>
+        <div class="product-desc">Handgefertigte Pralinen — das perfekte Mitbringsel.</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Sandwiches">
+      <div class="product-overlay">
+        <div class="product-tag">Snacks</div>
+        <div class="product-name">Sandwiches & Snacks</div>
+        <div class="product-desc">Herzhafte Kleinigkeiten für zwischendurch.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="specialties">
+  <div style="text-align:center; margin-bottom:16px">
+    <span class="section-label">Besonderheiten</span>
+    <h2 class="section-title">Was uns<br><em>auszeichnet</em></h2>
+  </div>
+  <div class="specialties-grid">
+    <div class="specialty-item">
+      <div class="specialty-icon">🌾</div>
+      <div class="specialty-name">Natürliche Zutaten</div>
+      <div class="specialty-desc">Nur sorgfältig ausgewählte, hochwertige Zutaten kommen in unsere Backstube.</div>
+    </div>
+    <div class="specialty-item">
+      <div class="specialty-icon">🤝</div>
+      <div class="specialty-name">Regional & lokal</div>
+      <div class="specialty-desc">Wo immer möglich beziehen wir unsere Rohstoffe aus der Region Interlaken.</div>
+    </div>
+    <div class="specialty-item">
+      <div class="specialty-icon">🎂</div>
+      <div class="specialty-name">Auf Bestellung</div>
+      <div class="specialty-desc">Geburtstagstorten, Hochzeitstorten, Marzipanfiguren — alles nach Ihrem Wunsch.</div>
+    </div>
+    <div class="specialty-item">
+      <div class="specialty-icon">☀️</div>
+      <div class="specialty-name">Täglich frisch</div>
+      <div class="specialty-desc">Unsere Backstube arbeitet ab den frühen Morgenstunden für Sie.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours" id="oeffnungszeiten">
+  <div class="hours-image">
+    <img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?w=800&q=80" alt="Backstube">
+  </div>
+  <div class="hours-content">
+    <span class="section-label" style="color:var(--gold)">Wann wir für Sie da sind</span>
+    <h2 class="section-title" style="color:var(--cream)">Öffnungs<em style="color:var(--gold)">zeiten</em></h2>
+    <div class="hours-table">
+      <div class="hours-row">
+        <span class="hours-day">Montag</span>
+        <span class="hours-time">07:00 – 11:00 Uhr</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Dienstag – Freitag</span>
+        <span class="hours-time">06:00 – 12:15 &nbsp;|&nbsp; 14:00 – 18:30 Uhr</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Samstag</span>
+        <span class="hours-time">07:00 – 11:00 Uhr</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Sonntag</span>
+        <span class="hours-time">07:00 – 11:00 Uhr</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Mittwoch</span>
+        <span class="hours-closed">Geschlossen</span>
+      </div>
+    </div>
+    <div class="hours-note">
+      Bitte beachten Sie unsere speziellen Öffnungszeiten während den Feiertagen. Wir wünschen Ihnen stets einen guten Appetit!
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div>
+    <span class="section-label">Schreiben Sie uns</span>
+    <h2 class="section-title">Wir freuen uns<br>von Ihnen zu <em>hören</em></h2>
+    <p class="section-sub" style="margin-bottom:40px">Fragen zu Bestellungen, Sonderwünsche oder einfach ein Gruss — wir antworten gerne.</p>
+    <form class="contact-form" onsubmit="return false">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px">
+        <div class="form-group">
+          <label>Vorname</label>
+          <input type="text" placeholder="Max">
+        </div>
+        <div class="form-group">
+          <label>Nachname</label>
+          <input type="text" placeholder="Mustermann">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-Mail</label>
+        <input type="email" placeholder="max@beispiel.ch">
+      </div>
+      <div class="form-group">
+        <label>Nachricht</label>
+        <textarea placeholder="Ihre Nachricht..."></textarea>
+      </div>
+      <button class="submit-btn">Nachricht senden</button>
+    </form>
+  </div>
+  <div class="contact-info">
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label">Adresse</div>
+        <div class="info-value">Rütigässli 1<br>3800 Matten bei Interlaken</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div>
+        <div class="info-label">Telefon</div>
+        <div class="info-value">+41 33 822 19 25</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">✉️</div>
+      <div>
+        <div class="info-label">E-Mail</div>
+        <div class="info-value">info@baeckerei-christen.ch</div>
+      </div>
+    </div>
+    <div class="info-item" style="border:none">
+      <div class="info-icon">🗺️</div>
+      <div>
+        <div class="info-label">Anfahrt</div>
+        <div class="info-value">Wenige Gehminuten vom Bahnhof Interlaken Ost</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Bäckerei-Konditorei <span>Christen</span></div>
+  <div class="footer-tagline">Handwerk · Leidenschaft · Matten bei Interlaken</div>
+  <ul class="footer-links">
+    <li><a href="#ueber">Über uns</a></li>
+    <li><a href="#sortiment">Sortiment</a></li>
+    <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="#">Datenschutz</a></li>
+    <li><a href="#">Impressum</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Bäckerei-Konditorei Christen GmbH · Rütigässli 1, 3800 Matten bei Interlaken</div>
+</footer>
+
+</body>
+</html>
